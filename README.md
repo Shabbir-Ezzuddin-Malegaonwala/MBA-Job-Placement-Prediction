@@ -1,81 +1,53 @@
-# MBA Job Placement Prediction System
+# MBA Placement Predictor
 
-## 📋 Project Overview
-A machine learning-based web application that predicts the likelihood of MBA students securing job placements based on their academic performance, work experience, and other relevant factors.
+Predicts whether an MBA student will be placed on campus from their marks, stream and work experience, using logistic regression.
 
-## 🎯 Features
-- **Logistic Regression Model**: Trained on historical placement data
-- **Interactive Web Interface**: User-friendly Flask-based application
-- **Real-time Predictions**: Instant placement probability assessment
-- **Comprehensive Input Parameters**: SSC, HSC, Degree, MBA scores, and more
+![Screenshot](docs/screenshot.png)
 
-## 🛠️ Technologies Used
-- **Backend**: Python 3.x, Flask
-- **Machine Learning**: Scikit-learn, Pandas, NumPy
-- **Frontend**: HTML5, CSS3
-- **Model Serialization**: Pickle
+## Run it
 
-## 📊 Model Details
-- **Algorithm**: Logistic Regression with Column Transformer
-- **Features**: Gender, Board scores, Academic percentages, Work experience, Specialization
-- **Preprocessing**: Ordinal Encoding for categorical variables
-- **Output**: Binary classification (Placed/Not Placed)
+You need Python 3.13.
 
-## 🚀 Installation & Setup
-
-### Prerequisites
-```bash
-Python 3.7+
-pip
-```
-
-### Install Dependencies
 ```bash
 pip install -r requirements.txt
+python app.py
 ```
 
-### Run the Application
+Open http://localhost:5005.
+
+## Accuracy
+
+Average of 5-fold cross-validation, where each record is scored by a model that never saw it:
+
+- Accuracy: 0.870
+- ROC AUC: 0.938
+
+The data covers 215 students from one campus, so treat the result as a rough guide.
+
+## Train it again
+
 ```bash
-python base.py
+python train.py
 ```
 
-The application will be available at `http://localhost:5000`
+This reads `data/job_placement.csv`, prints the scores above and saves `model.joblib`.
 
-## 📁 Project Structure
-```
-├── base.py                 # Flask application
-├── templates/
-│   ├── home.html          # Input form
-│   └── display.html       # Results page
-├── coltransformer.pkl     # Trained column transformer
-├── logmodel.pkl           # Trained logistic regression model
-├── Job_Placement_Data.csv # Training dataset
-└── Placement prediction.ipynb # Model training notebook
+## Tests
+
+```bash
+pip install pytest
+python -m pytest
 ```
 
-## 💡 Usage
-1. Open the web application in your browser
-2. Fill in your academic details:
-   - Gender
-   - SSC percentage and board
-   - HSC percentage, board, and stream
-   - Degree percentage and type
-   - Work experience
-   - Employment test percentage
-   - MBA specialization and percentage
-3. Click "Predict" to get your placement probability
+## Files
 
-## 📈 Model Performance
-The model has been trained and validated on historical MBA placement data with comprehensive feature engineering and preprocessing.
+| File | What it does |
+| --- | --- |
+| `app.py` | The web page |
+| `fields.py` | The questions on the form |
+| `train.py` | Trains and scores the model |
+| `notebooks/exploration.ipynb` | The first experiments that led to this app |
 
-## 🔒 Note
-This project is for educational and demonstration purposes. The predictions should not be used as the sole basis for career decisions.
+## Licence
 
-## 👨‍💻 Author
-Developed as part of machine learning portfolio projects
-
-## 📝 License
-MIT License - Feel free to use this project for learning purposes
-
----
-**Note**: Dataset files and model pickles are not included in the repository due to size constraints. Please train the model using the provided notebook.
+Code: MIT, © 2026 Shabbir Ezzuddin Malegaonwala. The data set is a public one and belongs to its authors.
